@@ -101,6 +101,7 @@ jobs:
           test -n "$POSTGRES_PASSWORD"
           ansible-playbook \
             -i "${PROD_HOST}," \
+            -e "ansible_port=12311" \
             -u "$PROD_USER" \
             --private-key ~/.ssh/id_ed25519 \
             ansible/deploy.yml
